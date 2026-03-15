@@ -562,6 +562,56 @@ local function ValidateKey(key)
 	return false
 end
 
+if status.code == "KEY_INVALID" then
+		if not isfile(Config.File) then
+			pcall(writefile, Config.File, cleaned_key)
+		else
+			if readfile(Config.File) ~= cleaned_key then
+				pcall(writefile, Config.File, cleaned_key)
+			end
+		end
+
+		script_key = cleaned_key
+
+		Notification("Success", "Key expires in: " .. ToTime(status.data.auth_expire - os.time()), 5, Theme.Success)
+
+		wait(1.5)
+		CloseUI()
+
+		if not (
+			game_id == "3808223175" -- Jujutsu Infinite
+				or game_id == "994732206" -- Blox Fruits
+				or game_id == "1511883870" -- Shindo Life
+				or game_id == "7018190066" -- Dead Rails
+				or game_id == "1650291138" -- Demon Fall
+				or game_id == "7671049560" -- The Forge
+				or game_id == "9363735110" -- Escape Tsunami For Brainrots!
+			)
+				and Workspace:GetAttribute("low") then
+			plr:Kick("This executor is not supported for this game.")
+		end
+
+		pcall(function()
+			luarmor_api.load_script()
+		end)
+
+		return true
+	end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 for _, button in ipairs({Button1, Button2, Button3, Button4}) do
 	button.MouseEnter:Connect(function()
 		local hoverSize = isMobile and UDim2.new(0, 330, 0, 45) or UDim2.new(0, 230, 0, 48)

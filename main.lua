@@ -60,7 +60,7 @@ if CoreGui:FindFirstChild("Solix Notification") then
 end
 
 local Config = {
-	File = "solixhub/savedkey.txt",
+	File = "SolixHubKeyless\key.txt",
 	Title = "Solix Hub Free 15+ Games",
 	Description = "Lifetime key access is available for a one-time payment of $15 via solixhub.com",
 	Linkvertise = "https://ads.luarmor.net/get_key?for=Solixhub_Free_KeySystem-OWlLHDMCHADk",
